@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hermes Dashboard - TastyCreative</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tasty: {
+                            50: '#fef7ee',
+                            500: '#ed7318',
+                            600: '#de5a0e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <div class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 py-6">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="h-8 w-8 bg-tasty-500 rounded mr-3"></div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">Hermes Dashboard</h1>
+                        <p class="text-sm text-gray-500">TastyCreative AI Hub</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-right">
+                        <p class="text-sm text-gray-500">Daily Target</p>
+                        <p class="font-semibold text-green-600">$2,000+</p>
+                    </div>
+                    <div class="h-10 w-10 rounded-full bg-tasty-500 flex items-center justify-center text-white font-semibold">TC</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Panel -->
+            <div class="lg:col-span-1">
+                
+                <!-- Model Selection -->
+                <div class="bg-white rounded-xl shadow-sm border p-6 mb-6">
+                    <h3 class="text-lg font-semibold mb-4">Select Model</h3>
+                    <div class="space-y-3">
+                        <button id="dan-btn" onclick="selectModel('dan')" class="w-full p-3 rounded-lg border-2 border-tasty-500 bg-tasty-50 transition-colors">
+                            <div class="flex items-center">
+                                <div class="w-3 h-3 rounded-full bg-red-500 mr-3"></div>
+                                <div class="text-left">
+                                    <p class="font-medium">Dan Dangler</p>
+                                    <p class="text-sm text-gray-500">Explicit Paid</p>
+                                </div>
+                            </div>
+                        </button>
+                        <button id="jaz-btn" onclick="selectModel('jaz')" class="w-full p-3 rounded-lg border-2 border-gray-200 hover:border-gray-300 transition-colors">
+                            <div class="flex items-center">
+                                <div class="w-3 h-3 rounded-full bg-purple-500 mr-3"></div>
+                                <div class="text-left">
+                                    <p class="font-medium">Utah Jaz</p>
+                                    <p class="text-sm text-gray-500">Artistic Elegant</p>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Content Type -->
+                <div class="bg-white rounded-xl shadow-sm border p-6 mb-6">
+                    <h3 class="text-lg font-semibold mb-4">Content Type</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="selectContent('ppv')" class="p-3 rounded-lg border border-tasty-500 bg-tasty-50 text-tasty-700 text-center">
+                            <div class="h-6 w-6 mx-auto mb-2">📄</div>
+                            <p class="font-medium text-sm">PPV Captions</p>
+                            <p class="text-xs text-gray-500">Bundles & Releases</p>
+                        </button>
+                        <button onclick="selectContent('wall')" class="p-3 rounded-lg border border-gray-200 hover:border-gray-300 text-center">
+                            <div class="h-6 w-6 mx-auto mb-2">📸</div>
+                            <p class="font-medium text-sm">Wall Posts</p>
+                            <p class="text-xs text-gray-500">Sexting & Teasers</p>
+                        </button>
+                        <button onclick="selectContent('bumps')" class="p-3 rounded-lg border border-gray-200 hover:border-gray-300 text-center">
+                            <div class="h-6 w-6 mx-auto mb-2">▶️</div>
+                            <p class="font-medium text-sm">Mass Bumps</p>
+                            <p class="text-xs text-gray-500">FOMO & Follow-ups</p>
+                        </button>
+                        <button onclick="selectContent('pipeline')" class="p-3 rounded-lg border border-gray-200 hover:border-gray-300 text-center">
+                            <div class="h-6 w-6 mx-auto mb-2">🎥</div>
+                            <p class="font-medium text-sm">IG Pipeline</p>
+                            <p class="text-xs text-gray-500">Face-swap Reels</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Price Tiers -->
+                <div id="price-tiers" class="bg-white rounded-xl shadow-sm border p-6 mb-6">
+                    <h3 class="text-lg font-semibold mb-4">Price Tiers</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center py-2 px-3 bg-gray-50 rounded-lg">
+                            <div>
+                                <span class="font-semibold text-green-600">$3</span>
+                                <span class="text-sm text-gray-500 ml-2">(impulse)</span>
+                            </div>
+                            <div class="text-right text-xs text-gray-500">
+                                <div>120-180 buys</div>
+                                <div>0.8%</div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center py-2 px-3 bg-gray-50 rounded-lg">
+                            <div>
+                                <span class="font-semibold text-green-600">$8</span>
+                                <span class="text-sm text-gray-500 ml-2">(mid-value)</span>
+                            </div>
+                            <div class="text-right text-xs text-gray-500">
+                                <div>50-100 buys</div>
+                                <div>4.5%</div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center py-2 px-3 bg-gray-50 rounded-lg">
+                            <div>
+                                <span class="font-semibold text-green-600">$15</span>
+                                <span class="text-sm text-gray-500 ml-2">(premium)</span>
+                            </div>
+                            <div class="text-right text-xs text-gray-500">
+                                <div>25-50 buys</div>
+                                <div>3.5%</div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center py-2 px-3 bg-gray-50 rounded-lg">
+                            <div>
+                                <span class="font-semibold text-green-600">$20+</span>
+                                <span class="text-sm text-gray-500 ml-2">(exclusive)</span>
+                            </div>
+                            <div class="text-right text-xs text-gray-500">
+                                <div>8-20 buys</div>
+                                <div>0.2%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <button onclick="generateContent()" class="bg-tasty-500 text-white hover:bg-tasty-600 w-full py-3 text-lg rounded-lg transition-colors">
+                    <span id="generate-text">🔥 Generate Content</span>
+                </button>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-xl shadow-sm border p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-lg font-semibold">Generated Content</h3>
+                        <button id="export-btn" onclick="exportCSV()" class="bg-gray-200 text-gray-900 hover:bg-gray-300 px-4 py-2 rounded-lg hidden">
+                            📥 Export CSV
+                        </button>
+                    </div>
+
+                    <div id="content-area">
+                        <div class="text-center py-12 text-gray-500">
+                            <div class="text-6xl mb-4">📄</div>
+                            <p>Select model and content type, then click Generate</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mt-8">
+            <div class="bg-white rounded-xl shadow-sm border p-6 text-center">
+                <div class="text-3xl mb-2">📊</div>
+                <p class="text-2xl font-bold">847</p>
+                <p class="text-sm text-gray-500">Captions Generated</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm border p-6 text-center">
+                <div class="text-3xl mb-2">🎥</div>
+                <p class="text-2xl font-bold">23</p>
+                <p class="text-sm text-gray-500">Reels Processed</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm border p-6 text-center">
+                <div class="text-3xl mb-2">💻</div>
+                <p class="text-2xl font-bold">2</p>
+                <p class="text-sm text-gray-500">ComfyUI Active</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm border p-6 text-center">
+                <div class="text-3xl mb-2">💰</div>
+                <p class="text-2xl font-bold">$4.2K</p>
+                <p class="text-sm text-gray-500">Today Revenue</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedModel = 'dan';
+        let selectedContent = 'ppv';
+        let generatedCaptions = [];
+
+        function selectModel(model) {
+            selectedModel = model;
+            
+            // Update button styles
+            document.getElementById('dan-btn').className = model === 'dan' 
+                ? 'w-full p-3 rounded-lg border-2 border-tasty-500 bg-tasty-50 transition-colors'
+                : 'w-full p-3 rounded-lg border-2 border-gray-200 hover:border-gray-300 transition-colors';
+            
+            document.getElementById('jaz-btn').className = model === 'jaz' 
+                ? 'w-full p-3 rounded-lg border-2 border-tasty-500 bg-tasty-50 transition-colors'
+                : 'w-full p-3 rounded-lg border-2 border-gray-200 hover:border-gray-300 transition-colors';
+        }
+
+        function selectContent(type) {
+            selectedContent = type;
+            // Update content type buttons - simplified for demo
+        }
+
+        function generateContent() {
+            document.getElementById('generate-text').innerHTML = '⏳ Generating...';
+            
+            setTimeout(() => {
+                const sampleContent = selectedModel === 'dan' ? [
+                    {
+                        type: 'Bundle',
+                        price: '$15',
+                        caption: '🚨🍆 ULTIMATE B/G BUNDLE 🍆🚨 Compiled 8 NASTIEST SEXTAPES 📼 into one INSANE bundle 📦 MISSIONARY POUNDING 🥵 BACKSHOTS 🗣️ SLOPPY DEEPTHROAT 👅 COWGIRL RIDING 🤠 CREAMPIE FINISH 🥧💦 Worth over $1,500 for ***ONLY $15*** ✨',
+                        followUp: 'babe did you see my $15 bundle?? 👀 i saw you peek but you didn\'t grab it 🥺 8 full videos of pure content 💥'
+                    },
+                    {
+                        type: 'Release',
+                        price: '$12', 
+                        caption: '🍆👩🏻 𝙎𝙊𝙇𝙊 𝘿𝙄𝙇𝘿𝙊 𝙏𝘼𝙋𝙀 👩🏻🍆 Alone in my condo, decided to film myself 📹 Started slow, teasing 👐🏻🍒 but got so horny I grabbed my favorite toy 🍆 Building to the most intense finish 🌊',
+                        followUp: 'did you watch my solo tape yet? 👀 i filmed it thinking about you 💭 the way i move... imagine if it was you 🤠💦'
+                    }
+                ] : [
+                    {
+                        type: 'Bundle',
+                        price: '$22',
+                        caption: '✨👑 GODDESS COLLECTION 👑✨ ***6 dreamy videos*** showcasing the perfect blend of elegance and passion 🔥 Each video is a journey into deeper pleasure 🌊 Plus 15 exclusive photos 📷 Worth $1,200+ for ***ONLY $22*** 💎',
+                        followUp: 'darling you opened my goddess collection but haven\'t experienced it yet 👑 this is luxury content for discerning fans 🥂'
+                    }
+                ];
+
+                displayContent(sampleContent);
+                document.getElementById('generate-text').innerHTML = '🔥 Generate Content';
+                document.getElementById('export-btn').classList.remove('hidden');
+            }, 2000);
+        }
+
+        function displayContent(content) {
+            const contentArea = document.getElementById('content-area');
+            
+            contentArea.innerHTML = content.map((item, index) => `
+                <div class="border rounded-lg p-4 mb-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <div class="flex items-center">
+                            <span class="px-2 py-1 rounded text-xs font-medium ${item.type === 'Bundle' ? 'bg-blue-100 text-blue-800' : 'bg-purple-100 text-purple-800'}">${item.type}</span>
+                            <span class="ml-2 px-2 py-1 rounded text-xs font-medium bg-green-100 text-green-800">${item.price}</span>
+                        </div>
+                        <button onclick="copyCaption(${index})" class="text-gray-400 hover:text-gray-600">📄</button>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-3 mb-3">
+                        <p class="text-sm leading-relaxed">${item.caption}</p>
+                    </div>
+                    <div class="border-t pt-3">
+                        <p class="text-xs text-gray-500 mb-1">Follow-up:</p>
+                        <p class="text-sm text-gray-700 italic">${item.followUp}</p>
+                    </div>
+                </div>
+            `).join('');
+            
+            generatedCaptions = content;
+        }
+
+        function copyCaption(index) {
+            const caption = generatedCaptions[index];
+            navigator.clipboard.writeText(caption.caption).then(() => {
+                alert('Caption copied to clipboard! 📋');
+            });
+        }
+
+        function exportCSV() {
+            const csvContent = "data:text/csv;charset=utf-8," 
+                + "Type,Price,Caption,Follow-up\n"
+                + generatedCaptions.map(item => 
+                    `"${item.type}","${item.price}","${item.caption}","${item.followUp}"`
+                ).join("\n");
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `hermes-captions-${selectedModel}-${Date.now()}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
